@@ -17,6 +17,8 @@ void	*ft_calloc(size_t count, size_t size)
 	void	*res;
 	size_t	i;
 
+	if (size != 0 && count > ((size_t)-1) / size)
+		return (NULL);
 	res = malloc(sizeof(char) * (count * size));
 	if (!res)
 		return (NULL);

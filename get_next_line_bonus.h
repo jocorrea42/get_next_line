@@ -16,6 +16,9 @@
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
+# ifndef OPEN_MAX
+#  define OPEN_MAX 4096
+# endif
 # include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>

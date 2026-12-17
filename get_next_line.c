@@ -15,23 +15,28 @@
 char	*fill_line_buffer(int fd, char *buffer)
 {
 	ssize_t	r;
-	char	tmp[BUFFER_SIZE + 1];
+	char	*tmp;
 
-	tmp[0] = '\0';
+	if (BUFFER_SIZE <= 0)
+		return (true_free(&buffer));
+	tmp = malloc((size_t)BUFFER_SIZE + 1);
+	if (!tmp)
+		return (true_free(&buffer));
 	r = 1;
 	while (r > 0 && !ft_strchr(buffer, '\n'))
 	{
 		r = read(fd, tmp, BUFFER_SIZE);
-		if (r == -1)
-			return (true_free(&buffer));
 		if (r > 0)
 		{
 			tmp[r] = '\0';
 			buffer = ft_strjoin(buffer, tmp, r);
 			if (!buffer)
-				return (NULL);
+				break ;
 		}
 	}
+	free(tmp);
+	if (r == -1)
+		return (true_free(&buffer));
 	return (buffer);
 }
 
